@@ -1,0 +1,421 @@
+
+/* =========================================
+   DATASLATE - GLOBAL CONFIGURATION
+========================================= */
+
+:root {
+    --screen-bg: #080a09;
+    --screen-bg-light: #111512;
+    --phosphor: #55e64a;
+    --phosphor-dim: #329b30;
+    --phosphor-glow: rgba(75, 255, 60, 0.18);
+
+    --metal-dark: #202120;
+    --metal-mid: #454644;
+    --metal-light: #686966;
+
+    --font-terminal: "Courier New", monospace;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--screen-bg);
+}
+
+body {
+    font-family: var(--font-terminal);
+    color: var(--phosphor);
+}
+
+/* =========================================
+   MAIN DATASLATE WINDOW
+========================================= */
+
+.dataslate {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+    background: var(--screen-bg);
+}
+
+/* =========================================
+   MAIN DISPLAY
+========================================= */
+
+.screen {
+    position: relative;
+
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    padding: clamp(18px, 4vw, 48px);
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            #111611 0%,
+            #090b09 75%,
+            #050605 100%
+        );
+
+    scrollbar-width: thin;
+    scrollbar-color: #347b30 #080a08;
+}
+
+/* CRT scanline effect */
+
+.screen::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 75px 0;
+
+    pointer-events: none;
+    z-index: 5;
+
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.20) 0px,
+        rgba(0, 0, 0, 0.20) 1px,
+        transparent 1px,
+        transparent 3px
+    );
+}
+
+/* Subtle screen illumination */
+
+.screen::after {
+    content: "";
+    position: fixed;
+    inset: 0 0 75px 0;
+
+    pointer-events: none;
+    z-index: 4;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            transparent 45%,
+            rgba(0, 0, 0, 0.35) 100%
+        );
+}
+
+/* =========================================
+   SCREEN CONTENT
+========================================= */
+
+.screen-content {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 1100px;
+    min-height: 100%;
+
+    margin: 0 auto;
+
+    color: var(--phosphor);
+
+    font-size: clamp(13px, 1.2vw, 16px);
+    line-height: 1.5;
+
+    text-shadow:
+        0 0 3px var(--phosphor-glow),
+        0 0 8px rgba(75, 255, 60, 0.08);
+}
+
+.screen-content h1,
+.screen-content h2,
+.screen-content h3 {
+    color: var(--phosphor);
+    font-weight: normal;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.screen-content a {
+    color: var(--phosphor);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.screen-content a:hover {
+    color: #a0ff91;
+    text-shadow: 0 0 8px var(--phosphor);
+}
+
+.screen-content p {
+    margin-bottom: 1.2em;
+}
+
+/* =========================================
+   TERMINAL INPUTS
+========================================= */
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 12px;
+
+    color: var(--phosphor);
+    font-family: var(--font-terminal);
+
+    background: #080b08;
+    border: 1px solid #285d26;
+    border-radius: 0;
+
+    outline: none;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--phosphor);
+    box-shadow: 0 0 8px var(--phosphor-glow);
+}
+
+button {
+    color: var(--phosphor);
+    font-family: var(--font-terminal);
+
+    background: #111511;
+    border: 1px solid #347b30;
+
+    padding: 10px 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1b291a;
+    box-shadow: 0 0 8px var(--phosphor-glow);
+}
+
+/* =========================================
+   BOTTOM METALLIC NAVIGATION
+========================================= */
+
+.bottom-nav {
+    position: relative;
+    z-index: 10;
+
+    flex-shrink: 0;
+
+    width: 100%;
+    min-height: 76px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(8px, 2vw, 24px);
+
+    padding:
+        10px
+        clamp(12px, 4vw, 32px)
+        calc(10px + env(safe-area-inset-bottom));
+
+    background:
+        linear-gradient(
+            135deg,
+            #555653 0%,
+            #292a28 18%,
+            #41423f 45%,
+            #222321 75%,
+            #555653 100%
+        );
+
+    border-top: 2px solid #777873;
+
+    box-shadow:
+        inset 0 2px 3px rgba(255,255,255,0.12),
+        0 -4px 12px rgba(0,0,0,0.65);
+}
+
+/* Metallic texture */
+
+.bottom-nav::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+
+    opacity: 0.16;
+
+    background: repeating-linear-gradient(
+        115deg,
+        transparent 0px,
+        transparent 3px,
+        rgba(255,255,255,0.12) 4px,
+        transparent 5px
+    );
+}
+
+/* =========================================
+   NAVIGATION BUTTONS
+========================================= */
+
+.nav-button {
+    position: relative;
+    z-index: 1;
+
+    flex: 1;
+    max-width: 90px;
+    min-width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #a9aaa5;
+    font-size: 17px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #151614,
+            #555651 48%,
+            #20211f
+        );
+
+    border: 2px solid #686963;
+    border-radius: 4px;
+
+    box-shadow:
+        inset 1px 1px 3px rgba(255,255,255,0.25),
+        inset -2px -2px 4px rgba(0,0,0,0.8),
+        2px 3px 5px rgba(0,0,0,0.65);
+
+    text-shadow: 0 1px 2px #000;
+
+    transition: filter 0.15s, transform 0.15s;
+}
+
+.nav-button:hover {
+    filter: brightness(1.3);
+}
+
+.nav-button:active {
+    transform: translateY(2px);
+
+    box-shadow:
+        inset 2px 2px 5px rgba(0,0,0,0.8);
+}
+
+.nav-button.active {
+    color: var(--phosphor);
+
+    border-color: #538b4d;
+
+    text-shadow: 0 0 7px var(--phosphor);
+
+    background:
+        linear-gradient(
+            145deg,
+            #182017,
+            #303b2e,
+            #111710
+        );
+}
+
+/* =========================================
+   METALLIC CONTROL / DIAL
+========================================= */
+
+.nav-dial {
+    position: relative;
+    z-index: 1;
+
+    width: 54px;
+    height: 54px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            #777873 0%,
+            #555650 45%,
+            #292a28 65%,
+            #777873 75%,
+            #252623 100%
+        );
+
+    border: 2px solid #858680;
+
+    box-shadow:
+        inset 0 0 7px rgba(0,0,0,0.8),
+        0 3px 6px rgba(0,0,0,0.8);
+}
+
+/* =========================================
+   RESPONSIVE BEHAVIOUR
+========================================= */
+
+@media (max-width: 600px) {
+    .screen {
+        padding: 18px 14px;
+    }
+
+    .bottom-nav {
+        min-height: 68px;
+        gap: 8px;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .nav-button {
+        height: 42px;
+        min-width: 40px;
+        font-size: 14px;
+    }
+
+    .nav-dial {
+        width: 44px;
+        height: 44px;
+    }
+}
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+.screen::-webkit-scrollbar {
+    width: 7px;
+}
+
+.screen::-webkit-scrollbar-track {
+    background: #080a08;
+}
+
+.screen::-webkit-scrollbar-thumb {
+    background: #347b30;
+    border: 1px solid #142814;
+}
+
+.screen::-webkit-scrollbar-thumb:hover {
+    background: #55a94b;
+}
