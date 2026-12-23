@@ -6,12 +6,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Imperial Dataslate</title>
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="navbar.css">
+<link rel="stylesheet" href="navbar_metal.css" id="navbar-style">
+<script src="scripts.js"></script>
 </head>
 
-<body>
+<body onload="change_navbar()">
+
 
 <div class="dataslate">
+    
+
+
 
     <main class="screen">
 
@@ -37,11 +42,19 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam dui dui, consectetu
 
             <p>Morbi risus ante, bibendum at tellus quis, euismod lobortis tortor. Sed non gravida est. Aenean efficitur justo non ipsum sodales elementum. Duis sed ex libero. Nunc ac nisl viverra sapien egestas volutpat sit amet sed neque. Etiam luctus convallis consequat. Ut at vestibulum nulla. </p>
 
+            <p> Cras in eros nunc. Sed molestie laoreet sollicitudin. Sed nec tincidunt tellus. Praesent suscipit blandit maximus. Cras nunc orci, consequat non erat sed, iaculis accumsan tortor. Donec vel varius libero, et ornare massa. Orci varius natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Aliquam erat volutpat. Suspendisse potenti. Proin at turpis metus. Proin scelerisque ipsum urna, vitae maximus ex suscipit in. Curabitur sit amet enim in magna commodo sollicitudin eu vitae nulla. </p>
+        
+            <p> Suspendisse potenti. Fusce risus urna, viverra sed vehicula nec, finibus non libero. Sed tempus mi sit amet bibendum bibendum. Etiam luctus, dui tristique posuere gravida, odio tellus condimentum elit, at ornare dui odio vitae nibh. In pulvinar tellus viverra tortor auctor placerat. Sed interdum elit eget eros convallis convallis. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Nunc at finibus metus. Maecenas condimentum diam aliquet lorem porta finibus. Donec molestie elit neque, id mattis justo dignissim et. Nullam vestibulum metus a magna tincidunt, dapibus porttitor felis pretium. Fusce mollis nisi nibh. Nullam a ipsum id nisi consectetur aliquet vulputate sed urna. Vivamus vitae aliquam erat. Vestibulum mollis lacus ex, id accumsan sapien tincidunt id. </p>
         </div>
 
     </main>
 
-    <nav class="bottom-nav">
+        <div class="toggle">
+        <input  type="checkbox" id="navbar-toggle">
+        <label for="navbar-toggle">Alternate Navbar</label>
+    </div>
+
+     <nav class="bottom-nav" id="navbar-metal">
 
         <button class="nav-button active">I</button>
         <button class="nav-button">II</button>
@@ -50,7 +63,32 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam dui dui, consectetu
 
         <div class="nav-dial"></div>
 
-    </nav>
+    </nav> 
+
+ <nav class="bottom-nav" id="navbar-digital">
+
+    <button class="nav-button active">
+        <span class="nav-number">I</span>
+        <span class="nav-label">Home</span>
+    </button>
+
+    <button class="nav-button">
+        <span class="nav-number">II</span>
+        <span class="nav-label">Archive</span>
+    </button>
+
+    <button class="nav-button">
+        <span class="nav-number">III</span>
+        <span class="nav-label">Missions</span>
+    </button>
+
+    <button class="nav-button">
+        <span class="nav-number">IV</span>
+        <span class="nav-label">Communications</span>
+    </button>
+
+</nav> 
+
 
 </div>
 
